@@ -1,0 +1,51 @@
+import { useState, useEffect } from 'react';
+import { Link, NavLink } from 'react-router-dom';
+import { Menu, X, MessageCircle, User } from 'lucide-react';
+import Logo from './Logo';
+
+export default function Navbar({ transparentOnTop = false }) {
+  const [scrolled, setScrolled] = useState(!transparentOnTop);
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    if (!transparentOnTop) return;
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    window.addEventListener('scroll', onScroll);
+    onScroll();
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [transparentOnTop]);
+
+  const linkClass = ({ isActive }) =>
+    `text-sm font-medium transition-colors ${isActive ? 'text-gold' : scrolled ? 'text-navy hover:opacity-70' : 'text-white/85 hover:opacity-70'}`;
+
+  return (
+    <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? 'glass shadow-sm py-3.5 border-b border-gold/15' : 'bg-transparent py-5'}`}>
+      <div className="max-w-6xl mx-auto px-6 flex items-center justify-between">
+        <Link to="/"><Logo light={!scrolled} /></Link>
+        <div className="hidden md:flex items-center gap-8">
+          <NavLink to="/browse" className={linkClass}>Browse</NavLink>
+          <NavLink to="/troc" className={linkClass}>TROC</NavLink>
+          <NavLink to="/messages" className={linkClass}>
+            <span className="inline-flex items-center gap-1.5"><MessageCircle size={16}/> Messages</span>
+          </NavLink>
+          <NavLink to="/dashboard" className={linkClass}>
+            <span className="inline-flex items-center gap-1.5"><User size={16}/> Account</span>
+          </NavLink>
+          <Link to="/sell" className="btn-gold text-sm py-2.5 px-5">Sell an item</Link>
+        </div>
+        <button className={`md:hidden ${scrolled ? 'text-navy' : 'text-white'}`} onClick={() => setOpen(!open)}>
+          {open ? <X size={24}/> : <Menu size={24}/>}
+        </button>
+      </div>
+      {open && (
+        <div className="md:hidden bg-white shadow-lg px-6 py-5 flex flex-col gap-4 mt-2">
+          <NavLink to="/browse" onClick={() => setOpen(false)} className="text-navy font-medium">Browse</NavLink>
+          <NavLink to="/troc" onClick={() => setOpen(false)} className="text-navy font-medium">TROC</NavLink>
+          <NavLink to="/messages" onClick={() => setOpen(false)} className="text-navy font-medium">Messages</NavLink>
+          <NavLink to="/dashboard" onClick={() => setOpen(false)} className="text-navy font-medium">Account</NavLink>
+          <Link to="/sell" onClick={() => setOpen(false)} className="btn-gold text-sm justify-center">Sell an item</Link>
+        </div>
+      )}
+    </nav>
+  );
+}
