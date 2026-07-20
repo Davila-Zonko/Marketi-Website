@@ -22,11 +22,11 @@ export default function Browse() {
   }, [query, category, trocOnly, sort]);
 
   return (
-    <div className="pt-28 pb-24 bg-bg min-h-screen">
+    <div className="pt-28 pb-24 bg-bg dark:bg-[#0F172A] min-h-screen">
       <div className="max-w-6xl mx-auto px-6">
         <div className="mb-10">
           <p className="eyebrow text-gold-rich">Marketplace</p>
-          <h1 className="font-serif font-medium text-3xl md:text-4xl text-navy mt-3">Browse listings</h1>
+          <h1 className="font-serif font-medium text-3xl md:text-4xl text-navy dark:text-slate-100 mt-3">Browse listings</h1>
         </div>
 
         {/* Search + filters */}

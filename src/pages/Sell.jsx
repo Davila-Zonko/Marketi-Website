@@ -5,10 +5,10 @@ import { categories } from '../data/mockData';
 export default function Sell() {
   const [troc, setTroc] = useState(false);
   return (
-    <div className="pt-28 pb-24 bg-bg min-h-screen">
+    <div className="pt-28 pb-24 bg-bg dark:bg-[#0F172A] min-h-screen">
       <div className="max-w-2xl mx-auto px-6">
         <p className="eyebrow text-gold-rich">New listing</p>
-        <h1 className="font-serif font-medium text-3xl text-navy mt-3 mb-8">List an item</h1>
+        <h1 className="font-serif font-medium text-3xl text-navy dark:text-slate-100 mt-3 mb-8">List an item</h1>
 
         <form className="card-premium rounded-2xl p-8 flex flex-col gap-5" onSubmit={(e) => e.preventDefault()}>
           <div className="border-2 border-dashed border-navy/15 rounded-xl py-10 flex flex-col items-center justify-center text-ink-soft">
@@ -45,7 +45,7 @@ export default function Sell() {
             <div className="flex items-center gap-2">
               <Repeat2 size={16} className="text-navy"/>
               <div>
-                <b className="text-sm text-ink block">Open to TROC</b>
+              <b className="text-sm text-ink dark:text-slate-200 block">Open to TROC</b>
                 <span className="text-xs text-ink-soft">Allow buyers to propose an item swap.</span>
               </div>
             </div>

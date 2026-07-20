@@ -7,7 +7,7 @@ export default function ListingDetail() {
   const listing = listings.find((l) => l.id === Number(id)) || listings[0];
 
   return (
-    <div className="pt-28 pb-24 bg-bg min-h-screen">
+    <div className="pt-28 pb-24 bg-bg dark:bg-[#0F172A] min-h-screen">
       <div className="max-w-6xl mx-auto px-6">
         <Link to="/browse" className="text-sm text-ink-soft hover:text-navy transition-colors">← Back to browsing</Link>
         <div className="grid md:grid-cols-2 gap-10 mt-6">
@@ -22,12 +22,12 @@ export default function ListingDetail() {
 
           <div>
             <p className="eyebrow text-gold-rich">{listing.category}</p>
-            <h1 className="font-serif font-medium text-3xl md:text-4xl text-navy mt-3">{listing.title}</h1>
+            <h1 className="font-serif font-medium text-3xl md:text-4xl text-navy dark:text-slate-100 mt-3">{listing.title}</h1>
             <div className="flex items-center gap-2 text-sm text-ink-soft mt-3">
               <MapPin size={14}/> {listing.city} · Sold by {listing.seller}
             </div>
-            <div className="text-3xl font-semibold text-ink mt-6">{listing.price.toLocaleString()} FCFA</div>
-            <p className="text-sm text-ink-soft mt-2">Condition: <span className="font-medium text-ink">{listing.condition}</span></p>
+            <div className="text-3xl font-semibold text-ink dark:text-slate-200 mt-6">{listing.price.toLocaleString()} FCFA</div>
+            <p className="text-sm text-ink-soft dark:text-slate-400 mt-2">Condition: <span className="font-medium text-ink dark:text-slate-200">{listing.condition}</span></p>
 
             <div className="flex flex-wrap gap-3 mt-8">
               <button className="btn-gold">Buy now</button>

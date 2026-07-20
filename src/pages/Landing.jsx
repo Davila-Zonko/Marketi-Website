@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Repeat2, MessageSquare, Gamepad2, UserCog, Award, Wallet, ShieldCheck, Truck, Lock } from 'lucide-react';
 import { testimonials } from '../data/mockData';
+import firtVideo from '../assets/firt.mp4';
 
 const JOIN_URL = 'https://marketi-cm.com';
 
@@ -67,7 +68,7 @@ export default function Landing() {
         <div className="absolute top-1/4 left-1/3 w-72 h-72 gold-glow-bg pointer-events-none"/>
         <div className="max-w-6xl mx-auto px-6 relative z-10 w-full">
           <div className="reveal opacity-0 translate-y-6 transition-all duration-700 eyebrow text-gold flex items-center gap-2.5 mb-7">
-            <span className="w-7 h-px bg-accent-gradient inline-block"/> Marketi · Made by Cameroonian youth
+            <span className="w-7 h-px bg-accent-gradient inline-block"/>Marketi · Made by Cameroonian youth
           </div>
           <h1 className="reveal opacity-0 translate-y-6 transition-all duration-700 delay-100 font-serif font-medium text-white leading-[1.03] text-[42px] md:text-[76px] max-w-3xl">
             Everyday treasures,<br/><em className="accent-text font-normal italic">luxury</em> made available.
@@ -89,7 +90,7 @@ export default function Landing() {
       </header>
 
       {/* MARQUEE */}
-      <div className="bg-navy-deep border-y border-gold/15 py-5 overflow-hidden whitespace-nowrap">
+      <div className="bg-navy-deep dark:bg-navy-deep border-y border-gold/15 py-5 overflow-hidden whitespace-nowrap">
         <div className="inline-flex marquee-track">
           {[...quotes, ...quotes].map((q, i) => (
             <span key={i} className="font-serif italic text-white/85 text-xl px-9 inline-flex items-center gap-9">
@@ -100,12 +101,12 @@ export default function Landing() {
       </div>
 
       {/* POSITIONING */}
-      <section className="bg-page-gradient py-28 md:py-32">
+      <section className="bg-page-gradient dark:bg-none dark:bg-[#0F172A] py-28 md:py-32">
         <div className="max-w-6xl mx-auto px-6">
           <div className="reveal opacity-0 translate-y-6 transition-all duration-700 max-w-xl mb-14">
             <p className="eyebrow text-gold-rich">01 · The positioning</p>
             <h2 className="font-serif font-medium text-3xl md:text-5xl mt-4 leading-tight">Second-hand doesn't mean <span className="accent-text">second-best</span>.</h2>
-            <p className="text-ink-soft mt-5 leading-relaxed">Marketi exists on one belief: quality shouldn't be locked behind a price tag designed to exclude people. We make what's genuinely good, available.</p>
+            <p className="text-ink-soft dark:text-slate-400 mt-5 leading-relaxed">Marketi exists on one belief: quality shouldn't be locked behind a price tag designed to exclude people. We make what's genuinely good, available.</p>
           </div>
           <div className="grid md:grid-cols-3 gap-5">
             {[
@@ -115,8 +116,8 @@ export default function Landing() {
             ].map((p) => (
               <div key={p.n} className="reveal opacity-0 translate-y-6 transition-all duration-700 card-premium rounded-2xl p-9 hover:shadow-glow transition-shadow duration-300">
                 <div className="font-mono text-xs text-gold-rich tracking-wider">{p.n}</div>
-                <h3 className="font-serif text-xl font-medium text-navy mt-4 mb-3">{p.t}</h3>
-                <p className="text-sm text-ink-soft leading-relaxed">{p.d}</p>
+                <h3 className="font-serif text-xl font-medium text-navy dark:text-slate-100 mt-4 mb-3">{p.t}</h3>
+                <p className="text-sm text-ink-soft dark:text-slate-400 leading-relaxed">{p.d}</p>
               </div>
             ))}
           </div>
@@ -126,16 +127,16 @@ export default function Landing() {
       <GoldDivider/>
 
       {/* AUDIENCE */}
-      <section className="bg-page-gradient py-28 md:py-32">
+      <section className="bg-page-gradient dark:bg-none dark:bg-[#0F172A] py-28 md:py-32">
         <div className="max-w-6xl mx-auto px-6">
           <div className="reveal opacity-0 translate-y-6 transition-all duration-700 max-w-xl mb-14">
             <p className="eyebrow text-gold-rich">02 · Who it's for</p>
             <h2 className="font-serif font-medium text-3xl md:text-5xl mt-4 leading-tight">Built for <span className="accent-text">every profile</span>.</h2>
-            <p className="text-ink-soft mt-5 leading-relaxed">The fonctionnaire between paydays. The student furnishing a first room. The fashion-obsessed hunting the next find. Everyone is concerned.</p>
+            <p className="text-ink-soft dark:text-slate-400 mt-5 leading-relaxed">The fonctionnaire between paydays. The student furnishing a first room. The fashion-obsessed hunting the next find. Everyone is concerned.</p>
           </div>
-          <div className="flex gap-4 overflow-x-auto pb-3">
+          <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
             {audience.map((a) => (
-              <div key={a.title} className="reveal opacity-0 translate-y-6 transition-all duration-700 flex-none w-60 rounded-2xl p-8 min-h-[220px] flex flex-col justify-end relative overflow-hidden border border-gold/20"
+              <div key={a.title} className="rounded-2xl p-8 min-h-[220px] flex flex-col justify-end relative overflow-hidden border border-gold/20"
                 style={{ background: 'linear-gradient(160deg, #17386B 0%, #0D2346 100%)' }}>
                 <div className="absolute -top-10 -right-10 w-36 h-36 rounded-full" style={{ background: 'radial-gradient(circle, rgba(234,178,27,0.30), transparent 70%)' }}/>
                 <b className="font-serif text-xl text-white relative">{a.title}</b>
@@ -147,7 +148,7 @@ export default function Landing() {
       </section>
 
       {/* FEATURES */}
-      <section className="bg-page-gradient py-28 md:py-32">
+      <section className="bg-page-gradient dark:bg-none dark:bg-[#0F172A] py-28 md:py-32">
         <div className="max-w-6xl mx-auto px-6">
           <div className="reveal opacity-0 translate-y-6 transition-all duration-700 max-w-xl mb-14">
             <p className="eyebrow text-gold-rich">03 · What's inside</p>
@@ -160,10 +161,86 @@ export default function Landing() {
                 <div className="w-10 h-10 rounded-xl bg-gold-gradient flex items-center justify-center mb-4 shadow-glow">
                   <f.icon size={19} className="text-navy" />
                 </div>
-                <h4 className="font-serif font-semibold text-navy text-lg mb-1.5">{f.title}</h4>
-                <p className="text-[13.5px] text-ink-soft leading-relaxed">{f.text}</p>
+                <h4 className="font-serif font-semibold text-navy dark:text-slate-100 text-lg mb-1.5">{f.title}</h4>
+                <p className="text-[13.5px] text-ink-soft dark:text-slate-400 leading-relaxed">{f.text}</p>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* SHOWCASE — Video */}
+      <section className="bg-page-gradient dark:bg-none dark:bg-[#0F172A] py-28 md:py-32">
+        <div className="max-w-6xl mx-auto px-6">
+          <div className="reveal opacity-0 translate-y-6 transition-all duration-700 max-w-xl mb-14">
+            <p className="eyebrow text-gold-rich">06 · In action</p>
+            <h2 className="font-serif font-medium text-3xl md:text-5xl mt-4 leading-tight">See Marketi in <span className="accent-text">motion</span>.</h2>
+            <p className="text-ink-soft dark:text-slate-400 mt-5 leading-relaxed">Watch how the platform works, from browsing to swapping. More stories coming soon.</p>
+          </div>
+          <div className="grid md:grid-cols-2 gap-6">
+            {/* First video — firt.mp4 */}
+            <div className="reveal opacity-0 translate-y-6 transition-all duration-700 card-premium rounded-2xl overflow-hidden group hover:shadow-glow transition-shadow duration-300">
+              <div className="relative aspect-video bg-black flex items-center justify-center overflow-hidden">
+                <video
+                  className="w-full h-full object-cover"
+                  src={firtVideo}
+                  controls
+                  playsInline
+                  preload="metadata"
+                >
+                  Your browser does not support the video tag.
+                </video>
+              </div>
+              <div className="p-5">
+                <h4 className="font-serif font-semibold text-navy dark:text-slate-100 text-lg">First look — Browse & swap</h4>
+                <p className="text-[13.5px] text-ink-soft dark:text-slate-400 leading-relaxed mt-1">A quick walkthrough of browsing listings and proposing a TROC exchange.</p>
+              </div>
+            </div>
+
+            {/* Placeholder 1 */}
+            <div className="reveal opacity-0 translate-y-6 transition-all duration-700 card-premium rounded-2xl overflow-hidden group hover:shadow-glow transition-shadow duration-300">
+              <div className="relative aspect-video bg-navy-deep flex flex-col items-center justify-center gap-3 border-2 border-dashed border-gold/20 group-hover:border-gold/40 transition-colors">
+                <svg className="w-12 h-12 text-gold/40" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="m15.75 10.5 4.72-4.72a.75.75 0 0 1 1.28.53v11.38a.75.75 0 0 1-1.28.53l-4.72-4.72M4.5 18.75h9a2.25 2.25 0 0 0 2.25-2.25v-9a2.25 2.25 0 0 0-2.25-2.25h-9A2.25 2.25 0 0 0 2.25 7.5v9a2.25 2.25 0 0 0 2.25 2.25Z" />
+                </svg>
+                <span className="eyebrow text-gold/50 text-[11px]">Coming soon</span>
+                <span className="text-xs text-white/30">How to sell in 60 seconds</span>
+              </div>
+              <div className="p-5">
+                <h4 className="font-serif font-semibold text-navy dark:text-slate-100 text-lg">Sell an item</h4>
+                <p className="text-[13.5px] text-ink-soft dark:text-slate-400 leading-relaxed mt-1">Step-by-step guide to listing your first item on Marketi.</p>
+              </div>
+            </div>
+
+            {/* Placeholder 2 */}
+            <div className="reveal opacity-0 translate-y-6 transition-all duration-700 card-premium rounded-2xl overflow-hidden group hover:shadow-glow transition-shadow duration-300">
+              <div className="relative aspect-video bg-navy-deep flex flex-col items-center justify-center gap-3 border-2 border-dashed border-gold/20 group-hover:border-gold/40 transition-colors">
+                <svg className="w-12 h-12 text-gold/40" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="m15.75 10.5 4.72-4.72a.75.75 0 0 1 1.28.53v11.38a.75.75 0 0 1-1.28.53l-4.72-4.72M4.5 18.75h9a2.25 2.25 0 0 0 2.25-2.25v-9a2.25 2.25 0 0 0-2.25-2.25h-9A2.25 2.25 0 0 0 2.25 7.5v9a2.25 2.25 0 0 0 2.25 2.25Z" />
+                </svg>
+                <span className="eyebrow text-gold/50 text-[11px]">Coming soon</span>
+                <span className="text-xs text-white/30">Marketi Protection explained</span>
+              </div>
+              <div className="p-5">
+                <h4 className="font-serif font-semibold text-navy dark:text-slate-100 text-lg">Marketi Protection</h4>
+                <p className="text-[13.5px] text-ink-soft dark:text-slate-400 leading-relaxed mt-1">How escrow payments keep both buyers and sellers safe.</p>
+              </div>
+            </div>
+
+            {/* Placeholder 3 */}
+            <div className="reveal opacity-0 translate-y-6 transition-all duration-700 card-premium rounded-2xl overflow-hidden group hover:shadow-glow transition-shadow duration-300">
+              <div className="relative aspect-video bg-navy-deep flex flex-col items-center justify-center gap-3 border-2 border-dashed border-gold/20 group-hover:border-gold/40 transition-colors">
+                <svg className="w-12 h-12 text-gold/40" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="m15.75 10.5 4.72-4.72a.75.75 0 0 1 1.28.53v11.38a.75.75 0 0 1-1.28.53l-4.72-4.72M4.5 18.75h9a2.25 2.25 0 0 0 2.25-2.25v-9a2.25 2.25 0 0 0-2.25-2.25h-9A2.25 2.25 0 0 0 2.25 7.5v9a2.25 2.25 0 0 0 2.25 2.25Z" />
+                </svg>
+                <span className="eyebrow text-gold/50 text-[11px]">Coming soon</span>
+                <span className="text-xs text-white/30">User testimonial & review</span>
+              </div>
+              <div className="p-5">
+                <h4 className="font-serif font-semibold text-navy dark:text-slate-100 text-lg">Community stories</h4>
+                <p className="text-[13.5px] text-ink-soft dark:text-slate-400 leading-relaxed mt-1">Real experiences from early Marketi users across Cameroon.</p>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -184,7 +261,7 @@ export default function Landing() {
       </section>
 
       {/* TESTIMONIALS */}
-      <section className="bg-page-gradient py-28 md:py-32">
+      <section className="bg-page-gradient dark:bg-none dark:bg-[#0F172A] py-28 md:py-32">
         <div className="max-w-6xl mx-auto px-6">
           <div className="reveal opacity-0 translate-y-6 transition-all duration-700 max-w-xl mb-14">
             <p className="eyebrow text-gold-rich">05 · The voices</p>
@@ -195,11 +272,11 @@ export default function Landing() {
               <div key={t.name} className="reveal opacity-0 translate-y-6 transition-all duration-700 card-premium rounded-2xl p-8 flex flex-col justify-between min-h-[260px] hover:shadow-glow transition-shadow duration-300">
                 <div>
                   <div className="accent-text font-serif text-4xl font-semibold leading-none">"</div>
-                  <p className="text-[15px] text-ink leading-relaxed mt-2">{t.text}</p>
+                  <p className="text-[15px] text-ink dark:text-slate-200 leading-relaxed mt-2">{t.text}</p>
                 </div>
                 <div className="flex items-center gap-3 mt-7">
                   <div className="w-9 h-9 rounded-full bg-gold-gradient flex items-center justify-center text-navy font-serif font-semibold text-sm">{t.name[0]}</div>
-                  <div><b className="text-[13.5px] block text-navy">{t.name}</b><span className="text-xs text-ink-soft">{t.role}</span></div>
+                <div><b className="text-[13.5px] block text-navy dark:text-slate-100">{t.name}</b><span className="text-xs text-ink-soft dark:text-slate-400">{t.role}</span></div>
                 </div>
               </div>
             ))}

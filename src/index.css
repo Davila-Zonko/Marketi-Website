@@ -8,6 +8,12 @@ body {
   background: linear-gradient(180deg, #FFFDF7 0%, #FBF8E9 45%, #FFFFFF 100%);
   background-attachment: fixed;
   color: #0D2346;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+.dark body,
+body.dark {
+  background: #0F172A;
+  color: #F1F5F9;
 }
 ::selection { background: #EAB21B; color: #0D2346; }
 
@@ -71,12 +77,22 @@ body {
   background-image: linear-gradient(180deg, #FFFFFF, #FBF8E9);
   border: 1px solid rgba(234,178,27,0.18);
   box-shadow: 0 20px 60px rgba(13,35,70,0.10);
+  transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.dark .card-premium {
+  background-image: linear-gradient(180deg, #1E293B, #1A2332);
+  border-color: rgba(234,178,27,0.10);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.25);
 }
 
 .glass {
   background: rgba(255,255,255,0.72);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
+  transition: background 0.3s ease;
+}
+.dark .glass {
+  background: rgba(30, 41, 59, 0.80);
 }
 
 .gold-glow-bg {
@@ -85,3 +101,19 @@ body {
 
 @keyframes scrollmq { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 .marquee-track { animation: scrollmq 42s linear infinite; }
+
+@keyframes slideUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+.animate-slide-up { animation: slideUp 0.5s ease-out; }
+
+/* Dark mode transition helpers */
+.dark .text-navy { color: #F1F5F9; }
+.dark .text-ink { color: #E2E8F0; }
+.dark .text-ink-soft { color: #94A3B8; }
+.dark .bg-bg { background-color: #0F172A; }
+.dark .border-gold\/15 { border-color: rgba(234,178,27,0.08); }
+.dark .border-gold\/20 { border-color: rgba(234,178,27,0.10); }
+.dark .bg-navy\/6 { background-color: rgba(241,245,249,0.06); }
+.dark .bg-navy\/20 { background-color: rgba(241,245,249,0.15); }
+.dark .divide-navy\/6 > * + * { border-color: rgba(241,245,249,0.06); }
+.dark .bg-white { background-color: #1E293B; }
+.dark .shadow-lg { box-shadow: 0 10px 15px -3px rgba(0,0,0,0.4); }

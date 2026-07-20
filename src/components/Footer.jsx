@@ -3,9 +3,9 @@ import Logo from './Logo';
 
 export default function Footer() {
   return (
-    <footer className="bg-cta-gradient text-white/55 pt-16 pb-8">
+    <footer className="bg-cta-gradient dark:bg-navy-deep text-white/55 pt-16 pb-8">
       <div className="max-w-6xl mx-auto px-6">
-        <div className="flex flex-wrap justify-between gap-10 pb-10 border-b border-gold/15">
+        <div className="flex flex-wrap justify-between gap-10 pb-10 border-b border-gold/15 dark:border-gold/10">
           <Logo light />
           <div className="flex flex-wrap gap-14">
             <div>
