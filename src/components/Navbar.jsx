@@ -4,9 +4,12 @@ import { Menu, X, MessageCircle, User, Sun, Moon } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext.jsx';
 import Logo from './Logo';
 
+const AUTH_KEY = 'marketi-auth';
+
 export default function Navbar({ transparentOnTop = false }) {
   const [scrolled, setScrolled] = useState(!transparentOnTop);
   const [open, setOpen] = useState(false);
+  const [isAuth, setIsAuth] = useState(() => !!localStorage.getItem(AUTH_KEY));
   const { theme, toggleTheme } = useTheme();
 
   useEffect(() => {
@@ -16,6 +19,10 @@ export default function Navbar({ transparentOnTop = false }) {
     onScroll();
     return () => window.removeEventListener('scroll', onScroll);
   }, [transparentOnTop]);
+
+  useEffect(() => {
+    setIsAuth(!!localStorage.getItem(AUTH_KEY));
+  }, []);
 
   const linkClass = ({ isActive }) =>
     `text-sm font-medium transition-colors ${isActive ? 'text-gold' : scrolled ? 'text-navy dark:text-slate-100 hover:opacity-70' : 'text-white/85 hover:opacity-70'}`;
@@ -30,7 +37,7 @@ export default function Navbar({ transparentOnTop = false }) {
           <NavLink to="/messages" className={linkClass}>
             <span className="inline-flex items-center gap-1.5"><MessageCircle size={16}/> Messages</span>
           </NavLink>
-          <NavLink to="/dashboard" className={linkClass}>
+          <NavLink to={isAuth ? "/dashboard" : "/login"} className={linkClass}>
             <span className="inline-flex items-center gap-1.5"><User size={16}/> Account</span>
           </NavLink>
           <button
@@ -60,7 +67,7 @@ export default function Navbar({ transparentOnTop = false }) {
           <NavLink to="/browse" onClick={() => setOpen(false)} className="text-navy dark:text-slate-100 font-medium">Browse</NavLink>
           <NavLink to="/troc" onClick={() => setOpen(false)} className="text-navy dark:text-slate-100 font-medium">TROC</NavLink>
           <NavLink to="/messages" onClick={() => setOpen(false)} className="text-navy dark:text-slate-100 font-medium">Messages</NavLink>
-          <NavLink to="/dashboard" onClick={() => setOpen(false)} className="text-navy dark:text-slate-100 font-medium">Account</NavLink>
+          <NavLink to={isAuth ? "/dashboard" : "/login"} onClick={() => setOpen(false)} className="text-navy dark:text-slate-100 font-medium">Account</NavLink>
           <Link to="/sell" onClick={() => setOpen(false)} className="btn-gold text-sm justify-center">Sell an item</Link>
         </div>
       )}

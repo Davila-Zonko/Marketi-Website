@@ -192,7 +192,7 @@ export default function Landing() {
                 </video>
               </div>
               <div className="p-5">
-                <h4 className="font-serif font-semibold text-navy dark:text-slate-100 text-lg">First look — Browse & swap</h4>
+                <h4 className="font-serif font-semibold text-navy dark:text-slate-100 text-lg">First look Browse & swap</h4>
                 <p className="text-[13.5px] text-ink-soft dark:text-slate-400 leading-relaxed mt-1">A quick walkthrough of browsing listings and proposing a TROC exchange.</p>
               </div>
             </div>

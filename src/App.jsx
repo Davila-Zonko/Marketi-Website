@@ -1,5 +1,6 @@
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { useEffect } from 'react';
+import ErrorBoundary from './components/ErrorBoundary';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import CookieConsent from './components/CookieConsent';
@@ -31,20 +32,22 @@ function Layout({ children, transparentNav }) {
 
 export default function App() {
   return (
-    <BrowserRouter>
-      <ScrollToTop />
-      <Routes>
-        <Route path="/" element={<Layout transparentNav><Landing /></Layout>} />
-        <Route path="/browse" element={<Layout><Browse /></Layout>} />
-        <Route path="/listing/:id" element={<Layout><ListingDetail /></Layout>} />
-        <Route path="/troc" element={<Layout><Troc /></Layout>} />
-        <Route path="/sell" element={<Layout><Sell /></Layout>} />
-        <Route path="/messages" element={<Layout><Messages /></Layout>} />
-        <Route path="/dashboard" element={<Layout><Dashboard /></Layout>} />
-        <Route path="/login" element={<Login />} />
-        <Route path="/register" element={<Register />} />
-      </Routes>
-      <CookieConsent />
-    </BrowserRouter>
+    <ErrorBoundary>
+      <BrowserRouter>
+        <ScrollToTop />
+        <Routes>
+          <Route path="/" element={<Layout transparentNav><Landing /></Layout>} />
+          <Route path="/browse" element={<Layout><Browse /></Layout>} />
+          <Route path="/listing/:id" element={<Layout><ListingDetail /></Layout>} />
+          <Route path="/troc" element={<Layout><Troc /></Layout>} />
+          <Route path="/sell" element={<Layout><Sell /></Layout>} />
+          <Route path="/messages" element={<Layout><Messages /></Layout>} />
+          <Route path="/dashboard" element={<Layout><Dashboard /></Layout>} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Register />} />
+        </Routes>
+        <CookieConsent />
+      </BrowserRouter>
+    </ErrorBoundary>
   );
 }
